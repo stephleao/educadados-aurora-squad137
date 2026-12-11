@@ -32,7 +32,7 @@ Continuidade do painel comercial, com metas separadas de valor e quantidade, an�
 
 ### Fase 3 — Tempo: ritmo, projeção e comparativos
 
-**Situação:** em planejamento · **Meta interna de entrega:** a redefinir · **Prazo oficial:** 05/01/2027.
+**Situação:** em planejamento · **Meta interna de entrega:** 04/01/2027 · **Prazo oficial:** 05/01/2027.
 
 Evolução do Painel Aurora com projeção de fechamento baseada no calendário de cada filial, data de corte, comparativos temporais, curva ABC de serviços e análise de desempenho dos vendedores.
 
