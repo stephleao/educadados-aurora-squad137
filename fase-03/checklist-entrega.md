@@ -1,6 +1,6 @@
 # Checklist final de entrega — Fase 3 | Squad 137
 
-**Prazo oficial:** 07/12/2026, às 23h59 (Brasília).
+**Prazo oficial:** 05/01/2027.
 
 Este checklist acompanha a conferência coletiva dos requisitos oficiais da Fase 3. Os detalhes de execução, dependências e revisão individual estão nas [Issues do Kanban](https://github.com/users/stephleao/projects/7/views/1).
 
@@ -9,13 +9,17 @@ Marcar os itens somente após a validação correspondente.
 ## 1. Dados e modelagem
 
 - [ ] PBIX de partida da Fase 2 identificado e validado.
-- [ ] Tabela `feriados` importada e conferida conforme o dicionário.
-- [ ] Relacionamentos e tipos de dados validados.
+- [ ] Tabela `feriados` importada, conferida e desconectada conforme o guia atualizado.
+- [ ] Relacionamentos existentes e tipos de dados validados.
+- [ ] Calendário marcado como tabela de datas.
+- [ ] Tabela de data de corte desconectada, de 01/01/2024 a 30/09/2026.
+- [ ] Metas de filial no nível Produto e de vendedor no nível Vendedor.
+- [ ] Projeção da rede calculada pela soma das projeções das filiais.
 - [ ] Medidas herdadas necessárias à fase conferidas.
 
 ## 2. O que a tela precisa ter
 
-- [ ] Seletor de data de corte.
+- [ ] Filtro “Hoje (data de corte)” com 20/09/2026 escolhido.
 - [ ] Acumulado × meta.
 - [ ] Projeção de fechamento por filial usando os dias úteis da própria filial.
 - [ ] YoY, MoM e YTD.
@@ -24,6 +28,27 @@ Marcar os itens somente após a validação correspondente.
 - [ ] Vendas por dia da semana.
 - [ ] Ranking de vendedores com variação de posição.
 - [ ] Tratamento de filiais novas.
+
+### Página 1 — Meta e Projeção
+
+- [ ] Página de 1920 × 1080, com espaço bem aproveitado.
+- [ ] Filtro de data de corte no topo, em lista suspensa de seleção única, e cartão com a data selecionada.
+- [ ] Cartões de vendas até o corte, meta, % da meta, projeção e ritmo necessário.
+- [ ] Projeção com cores condicionais conforme a meta.
+- [ ] Cartões YoY, MoM e YTD com cores e indicação dos períodos comparados.
+- [ ] Gráfico de ritmo com realizado até o corte e projeção tracejada.
+- [ ] Gráfico mensal com os dois anos e média móvel de três meses.
+- [ ] Tabela por filial com dias úteis, acumulado, projeção, meta, situação prevista e YoY, ordenada pela projeção decrescente e com indicação de filial nova.
+
+### Página 2 — Serviços, Dias e Vendedores
+
+- [ ] Página de 1920 × 1080, com espaço bem aproveitado.
+- [ ] Segmentadores de período, filial e grupo de serviço.
+- [ ] Cartões de quantidade de serviços classe A, valor da classe A, dia da semana que mais vende, vendedores que atingiram todos os meses e maior subida no ranking.
+- [ ] Pareto com cores por classe ABC e tabela ABC com serviço, valor, % do total, % acumulado e classe; ambos ordenados pelo valor decrescente.
+- [ ] Mapa de calor com escala de cor de fundo.
+- [ ] Ranking com vendedor, filial, vendas, meta, % da meta, posição e variação; traço para estabilidade.
+- [ ] Cartões e visuais respondendo aos filtros aplicáveis.
 
 ## 3. Desafios de DAX
 
@@ -59,6 +84,9 @@ Marcar os itens somente após a validação correspondente.
 - [ ] P9 — Qual a média móvel de 3 meses (julho, agosto e setembro/2026) do valor líquido vendido pela rede?
 
 Conferir os formatos de resposta e as regras de cálculo indicados no enunciado oficial.
+
+- [ ] Seletor em 20/09/2026 durante a conferência, respeitando o período solicitado em cada pergunta.
+- [ ] Valores obtidos das bases reais, sem utilizar os números ilustrativos das referências.
 
 ## 6. Testes de regressão e usabilidade
 
