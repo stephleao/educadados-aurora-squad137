@@ -1,8 +1,11 @@
 # Planejamento — Fase 3 | Squad 137
 
-**Início:** 29/11/2026  
-**Meta de desenvolvimento:** a redefinir  
-**Meta de entrega:** a redefinir  
+**Reunião de alinhamento:** 12/12/2026  
+**Início do desenvolvimento:** 13/12/2026  
+**Meta de conclusão dos cálculos:** 20/12/2026  
+**Meta de construção dos visuais:** 23/12/2026  
+**Meta de integração e validação inicial:** 30/12/2026  
+**Meta de entrega:** 04/01/2027  
 **Prazo oficial:** 05/01/2027
 
 O escopo e as fontes de dados estão no [README da Fase 3](README.md). A execução, as dependências, os responsáveis, os revisores e os campos de acompanhamento ficam nas [Issues do Kanban](https://github.com/users/stephleao/projects/7/views/1), na milestone `Fase 3`, com identificação `F03-*`.
@@ -11,22 +14,78 @@ A distribuição das tarefas será definida pela squad, considerando a disponibi
 
 ## Cronograma
 
-O cronograma abaixo é o planejamento original, mantido como referência histórica. Com a prorrogação para 05/01/2027 e a revisão do escopo (23 Issues, 66 pontos), as datas internas serão redefinidas pela squad conforme a disponibilidade e o andamento real.
+O planejamento considera 23 Issues, totalizando 66 pontos de esforço, e o prazo oficial prorrogado para 05/01/2027.
 
-| Data | Entrega esperada | Issues |
-| --- | --- | --- |
-| **29/11** | Alinhar responsabilidades, preparar o modelo, planejar o layout e iniciar os cálculos independentes | `F03-01`, `F03-02`, `F03-06`, `F03-07`, `F03-09` a `F03-12` |
-| **30/11–02/12** | Desenvolver, testar e integrar as medidas DAX | `F03-03` a `F03-11` |
-| **01–03/12** | Construir os visuais e integrar as contribuições conforme as dependências | `F03-13` a `F03-18` |
-| **03/12** | Concluir o desenvolvimento, configurar segmentações e interações | `F03-19` |
-| **04/12** | Conferência coletiva e validação das nove perguntas de aprovação | `F03-20`, `F03-21` |
-| **05/12** | Corrigir divergências, repetir testes e aprovar a versão final | `F03-20`, `F03-21` |
-| **06/12** | Publicar, testar os links e realizar a entrega oficial | `F03-22` |
-| **07/12** | Contingência e prazo oficial anterior | — |
+### Preparação e cálculos
 
-A documentação (`F03-23`) deve ser atualizada progressivamente durante o desenvolvimento.
+| Issue | Atividade | Início | Conclusão prevista |
+| --- | --- | --- | --- |
+| F03-01 | Modelagem de feriados | 13/12 | 14/12 |
+| F03-02 | Data de corte | 13/12 | 14/12 |
+| F03-03 | Dias úteis por filial | 15/12 | 16/12 |
+| F03-04 | Acumulado e meta proporcional | 17/12 | 18/12 |
+| F03-05 | Projeção e ritmo necessário | 19/12 | 20/12 |
+| F03-06 | YoY e filiais novas | 13/12 | 16/12 |
+| F03-07 | MoM e YTD | 13/12 | 15/12 |
+| F03-08 | Média móvel | 16/12 | 17/12 |
+| F03-09 | Vendedores que atingiram metas | 13/12 | 16/12 |
+| F03-10 | Ranking de vendedores | 17/12 | 19/12 |
+| F03-11 | Curva ABC dinâmica | 13/12 | 17/12 |
 
-A Fase 3 parte do PBIX integrado e validado da Fase 2. A implementação do calendário por filial e das medidas de ritmo e projeção constitui a principal sequência de dependências. As demais frentes devem avançar em paralelo.
+### Visual
+
+| Issue | Atividade | Início | Conclusão prevista |
+| --- | --- | --- | --- |
+| F03-12 | Layout das duas páginas | 13/12 | 15/12 |
+| F03-13 | Cartões e gráfico de ritmo | 21/12 | 23/12 |
+| F03-14 | Tabela e tooltip de filiais | 21/12 | 23/12 |
+| F03-15 | Comparativos e pequenos múltiplos | 18/12 | 22/12 |
+| F03-16 | Pareto, tabela e cartões ABC | 18/12 | 21/12 |
+| F03-17 | Mapa de calor e cartão | 16/12 | 18/12 |
+| F03-18 | Ranking visual e cartões | 20/12 | 23/12 |
+| F03-19 | Segmentações e interações | 26/12 | 28/12 |
+
+### Validação e entrega
+
+| Issue | Atividade | Início | Conclusão prevista |
+| --- | --- | --- | --- |
+| F03-20 | Nove perguntas de aprovação | 29/12 | 30/12 |
+| F03-21 | Conferência coletiva e regressão | 29/12 | 03/01 |
+| F03-22 | Publicação e entrega | 04/01 | 04/01 |
+| F03-23 | Documentação técnica | 13/12 | 04/01 |
+
+### Marcos e disponibilidade
+
+- **12/12:** reunião para distribuição de responsabilidades e revisão do cronograma.
+- **18 a 20/12:** indisponibilidade de Stephanne, sem interrupção das atividades dos demais integrantes.
+- **20/12:** conclusão prevista dos cálculos principais.
+- **21/12:** conferência do andamento e identificação de impedimentos.
+- **23/12:** conclusão prevista da construção dos visuais.
+- **24 e 25/12:** recesso previsto.
+- **26 a 28/12:** integração das contribuições, configuração de filtros e interações.
+- **29 e 30/12:** validação das perguntas de aprovação e conferência coletiva.
+- **31/12 e 01/01:** recesso previsto.
+- **02 e 03/01:** correções, testes de regressão e aprovação final.
+- **04/01:** publicação, teste dos links e entrega oficial.
+- **05/01:** contingência e prazo oficial.
+
+Não serão planejadas atividades obrigatórias nos dias de recesso. As datas representam janelas de execução e deverão ser ajustadas conforme a disponibilidade dos responsáveis e o andamento real das Issues.
+
+### Dependências e integração
+
+A Fase 3 parte do PBIX integrado e validado da Fase 2.
+
+A principal sequência de dependências é:
+
+`F03-01` e `F03-02` → `F03-03` → `F03-04` → `F03-05` → `F03-13` e `F03-14` → `F03-19` → `F03-20` e `F03-21` → `F03-22`.
+
+As demais frentes devem avançar em paralelo, respeitando suas dependências.
+
+As medidas devem ser conferidas individualmente antes da construção dos visuais correspondentes. A integração das contribuições deve ocorrer progressivamente, respeitando as regras do guia de colaboração e evitando a edição simultânea do PBIX principal.
+
+A documentação (`F03-23`) deve ser atualizada durante todo o desenvolvimento.
+
+Os responsáveis e revisores serão definidos pela squad na reunião de alinhamento.
 
 ## Organização do painel
 
