@@ -1,15 +1,17 @@
 # Planejamento — Fase 3 | Squad 137
 
 **Início:** 29/11/2026  
-**Meta de desenvolvimento:** 03/12/2026  
-**Meta de entrega:** 06/12/2026  
-**Prazo oficial:** 07/12/2026, às 23h59 (Brasília)
+**Meta de desenvolvimento:** a redefinir  
+**Meta de entrega:** a redefinir  
+**Prazo oficial:** 05/01/2027
 
 O escopo e as fontes de dados estão no [README da Fase 3](README.md). A execução, as dependências, os responsáveis, os revisores e os campos de acompanhamento ficam nas [Issues do Kanban](https://github.com/users/stephleao/projects/7/views/1), na milestone `Fase 3`, com identificação `F03-*`.
 
 A distribuição das tarefas será definida pela squad, considerando a disponibilidade dos integrantes e as dependências técnicas.
 
 ## Cronograma
+
+O cronograma abaixo é o planejamento original, mantido como referência histórica. Com a prorrogação para 05/01/2027 e a revisão do escopo (23 Issues, 66 pontos), as datas internas serão redefinidas pela squad conforme a disponibilidade e o andamento real.
 
 | Data | Entrega esperada | Issues |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ A distribuição das tarefas será definida pela squad, considerando a disponibi
 | **04/12** | Conferência coletiva e validação das nove perguntas de aprovação | `F03-20`, `F03-21` |
 | **05/12** | Corrigir divergências, repetir testes e aprovar a versão final | `F03-20`, `F03-21` |
 | **06/12** | Publicar, testar os links e realizar a entrega oficial | `F03-22` |
-| **07/12** | Contingência e prazo oficial | — |
+| **07/12** | Contingência e prazo oficial anterior | — |
 
 A documentação (`F03-23`) deve ser atualizada progressivamente durante o desenvolvimento.
 
@@ -28,13 +30,7 @@ A Fase 3 parte do PBIX integrado e validado da Fase 2. A implementação do cale
 
 ## Organização do painel
 
-A Fase 3 acrescenta análises de:
-
-- Ritmo mensal, acumulado, meta e projeção de fechamento por filial.
-- Comparativos YoY, MoM e YTD e média móvel de três meses.
-- Concentração das vendas por serviço, utilizando a curva ABC.
-- Vendas por dia da semana e semana do mês.
-- Desempenho e movimentação no ranking de vendedores.
+A Fase 3 acrescenta duas páginas de 1920 × 1080: **Meta e Projeção** e **Serviços, Dias e Vendedores**. Os visuais e referências estão no [README da Fase 3](README.md).
 
 A organização das páginas, dos filtros e da navegação será definida na `F03-12`, utilizando o [layout de referência no Figma](https://www.figma.com/design/LDOblJJ8KxFQ2SlVE4ycEh/Educadados---Aurora?node-id=22-7436).
 
@@ -42,17 +38,18 @@ As funcionalidades das fases anteriores devem ser preservadas.
 
 ## Regras técnicas que exigem atenção
 
-- **Dias úteis:** calcular em medida por filial, considerando domingos, sábados úteis e feriados nacionais, estaduais e municipais. A coluna `calendario[dia_util]` não contempla todas essas particularidades.
-- **Data de corte:** utilizar tabela desconectada, com simulação inicial em 20/09/2026, sem alterar o filtro de período da página.
-- **Metas:** preservar as regras da Fase 1. A meta mensal integral não deve ser reduzida pela data de corte.
-- **Projeção:** realizado até a data de corte ÷ dias úteis decorridos × dias úteis do mês, conforme o calendário da filial.
-- **Comparativos temporais:** distinguir períodos completos e incompletos, tratar meses sem vendas e respeitar o limite da base, de 30/09/2026.
-- **YoY:** apresentar rede total e mesmas filiais, considerando aquelas que já vendiam no mesmo mês do ano anterior.
-- **Curva ABC:** utilizar o valor bruto de `itens_venda[valor_total]`, preservando os filtros de filial e período.
-- **Vendedores:** distinguir meses com metas cadastradas, meses atingidos e ausência de histórico no ranking.
-- **Modelagem:** avaliar o impacto dos novos relacionamentos e preservar as configurações anteriores quando não houver justificativa para alteração.
+- **Modelagem:** manter `feriados` desconectada, conforme o guia atualizado da Fase 3, que diverge do dicionário original nesse ponto. Marcar `calendario` como tabela de datas pela coluna `data`. Preservar os demais relacionamentos, salvo alteração tecnicamente justificada.
+- **Dias úteis:** calcular em medida por filial, considerando domingos, sábados úteis e feriados nacionais, estaduais e municipais. Consolidar os resultados da rede filial por filial.
+- **Data de corte:** utilizar tabela desconectada de 01/01/2024 a 30/09/2026, com seleção inicial em 20/09/2026.
+- **Metas:** utilizar o nível Produto para filiais e o nível Vendedor para vendedores. Preservar a meta mensal integral.
+- **Projeção:** realizado até o corte ÷ dias úteis decorridos × dias úteis do mês. A projeção da rede corresponde à soma das projeções das filiais.
+- **Ritmo necessário:** (meta do mês − vendas até o corte) ÷ dias úteis restantes.
+- **Comparativos temporais:** respeitar os períodos equivalentes e o limite da base, de 30/09/2026. Apresentar YoY total e mesmas filiais, sinalizando “Filial nova” quando não houver vendas no período anterior.
+- **Média móvel:** somar as vendas do mês atual e dos dois anteriores e dividir por três.
+- **Curva ABC:** utilizar `itens_venda[valor_total]`, respeitando os filtros. Classificar pelo percentual acumulado: A até 80%, B até 95% e C acima de 95%.
+- **Vendedores:** comparar meses com metas cadastradas e meses atingidos. Para a aprovação, considerar janeiro a setembro/2026. A variação no ranking corresponde à posição anterior menos a atual.
 
-As convenções não especificadas pelo enunciado, como limites das classes ABC, tratamento de empates e definição de semana do mês, devem ser acordadas e registradas nas Issues correspondentes.
+A interpretação da quantidade de serviços necessária para alcançar 80%, os períodos de comparação perante a data de corte e os tratamentos de empates devem ser conferidos e registrados nas Issues correspondentes.
 
 ## Validação e entrega
 
@@ -64,4 +61,4 @@ Utilizar o [checklist final de entrega](checklist-entrega.md) para acompanhar a 
 
 As regras de armazenamento, integração, revisão independente e uso do GitHub estão no [guia de colaboração](../GUIA_COLABORACAO.md).
 
-**Prazo oficial:** 07/12/2026, às 23h59 (Brasília).
+**Prazo oficial:** 05/01/2027.
