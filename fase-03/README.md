@@ -36,8 +36,8 @@ A fase solicita nove arquivos Excel, sendo `feriados.xlsx` a única nova base. A
 
 Referências:
 
-- `Desafio_Fase_3.md`.
-- `Guia_Fase_3.md`.
+- [Desafio da Fase 3](Desafio_Fase_3.md).
+- [Guia da Fase 3 — Passo a passo e pistas DAX](Guia_Fase_3.md).
 - `Roadmap_e_Base_de_Dados.md`.
 - `00_dicionario_de_dados.xlsx`.
 - [Regras de negócio da Fase 1](../fase-01/regras-de-negocio.md).
