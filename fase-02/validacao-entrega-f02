@@ -1,0 +1,14 @@
+# Validação — Fase 2 | Painel Aurora
+
+## Validação das 5 Perguntas de Negócio (Setembro/2026)
+1. **Atingimento de Meta de Valor:** 40 filiais atingiram $\ge 100\%$ da meta de valor; 6 atingiram *somente* a meta de valor.
+2. **Líder em Conversão:** **JDF Centro** (53,85% de conversão), que também atingiu a meta de valor (102,3%).
+3. **Valor Perdido vs. Vendido:** R$ 2,16 Mi perdidos frente a R$ 9,76 Mi vendidos (~22,1%).
+4. **Valor Atingido vs. Conversão abaixo da Rede:** Cruzamento validado entre as 40 filiais com meta de valor batida e a média de conversão da rede (33,80%).
+5. **Grupo Alinhador:** Representa 17,2% da rede (R$ 1.823.200); serviço líder interno é **Alinhador Invisível Moderado** (89,4% do grupo / R$ 1.630.150).
+
+---
+
+## Pontos Mapeados para Evolução Futura (Backlog)
+* Avaliar a exibição permanente da medida `% Valor Perdido sobre Vendido` como rótulo de referência no card *Valor Perdido* (página *Orçamentos*).
+* Avaliar a inclusão de uma segmentação dinâmica na página *Orçamentos* para isolar filiais acima ou abaixo da taxa de conversão agregada da rede.
