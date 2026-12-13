@@ -44,6 +44,16 @@ Referências:
 - [Modelo de dados da Fase 1](../fase-01/modelo-de-dados.md).
 - [Documentação da Fase 2](../fase-02/README.md).
 
+## Modelagem — F03-01
+
+Em 13/12/2026, Stephanne importou a tabela `feriados` (326 registros), validando os tipos de dados, a chave primária, as abrangências e os valores nulos.
+
+A tabela foi mantida desconectada, conforme o guia atualizado da Fase 3. A configuração da tabela `calendario` como tabela de datas e suas ordenações foram conferidas.
+
+Os relacionamentos e as medidas DAX anteriores foram preservados. Os testes de regressão confirmaram a igualdade dos resultados em relação ao PBIX entregue na Fase 2.
+
+Referência: [F03-01 — Issue #40](https://github.com/stephleao/educadados-aurora-squad137/issues/40).
+
 ## Acompanhar o trabalho
 
 - [Planejamento da Fase 3](planejamento-fase-03.md).
