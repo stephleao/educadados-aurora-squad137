@@ -1,0 +1,59 @@
+-- Projeto: Painel Aurora - Squad 137
+-- Fase 3: Tempo, ritmo e projeção
+
+-- ========================================
+-- F03-02 | Data de corte desconectada
+-- Issue: #41
+-- Responsável: Stephanne
+-- ========================================
+
+-- TABELA AUXILIAR
+-- Finalidade: Disponibilizar as datas para
+-- simulação da data de corte.
+-- Sem relacionamentos com o modelo.
+
+data_corte =
+CALENDAR(
+    DATE(2024, 1, 1),
+    DATE(2026, 9, 30)
+)
+
+-- Renomear a coluna Date para data.
+-- Tipo: Data.
+-- Formato: dd/MM/yyyy.
+
+
+-- MEDIDA
+-- Finalidade: Identificar a data selecionada.
+-- Sem uma seleção única, retorna 20/09/2026.
+-- Dependência: data_corte[data].
+-- Não altera o contexto do calendário principal.
+
+Data de Corte =
+SELECTEDVALUE(
+    data_corte[data],
+    DATE(2026, 9, 20)
+)
+
+
+-- CONFIGURAÇÃO DO SEGMENTADOR
+-- Título: Data de corte
+-- Campo: data_corte[data].
+-- Estilo: Lista suspensa.
+-- Seleção única.
+-- Data inicial: 20/09/2026.
+
+
+-- TESTES REALIZADOS
+-- Intervalo validado: 01/01/2024 a 30/09/2026.
+-- Total de registros: 1.004.
+-- Tabela desconectada do modelo.
+-- A medida responde à data selecionada.
+-- A alteração do corte não modifica [Valor Líquido].
+-- O filtro de período não altera a data de corte.
+-- Sem seleção, a medida retorna 20/09/2026.
+-- Seleção única reativada após os testes.
+-- Data inicial de 20/09/2026 restaurada.
+-- Medidas anteriores preservadas.
+-- Testes realizados em 14/12/2026.
+-- Status: Testada, aguardando revisão.
