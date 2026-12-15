@@ -57,3 +57,228 @@ SELECTEDVALUE(
 -- Medidas anteriores preservadas.
 -- Testes realizados em 14/12/2026.
 -- Status: Testada, aguardando revisão.
+
+
+-- ========================================
+-- F03-03 | Dias úteis por filial
+-- Issue: #42
+-- Responsável: Stephanne
+-- ========================================
+
+-- REGRAS DE NEGÓCIO
+-- Domingos não são dias úteis.
+-- Sábados dependem da regra de cada filial.
+-- Feriados nacionais, estaduais e municipais
+-- são considerados conforme a localização.
+-- Feriados na mesma data são excluídos uma única vez.
+-- O total da rede é a soma dos dias úteis das filiais.
+
+-- PARTICULARIDADES DO MODELO
+-- A coluna filiais[sabado_dia_util] possui tipo
+-- lógico (booleano), configurado na Fase 1.
+-- TRUE() indica que sábado é dia útil.
+-- FALSE() indica que sábado não é dia útil.
+-- A tabela feriados permanece desconectada.
+
+
+-- MEDIDA BASE
+-- Finalidade: Contar os dias úteis de cada filial
+-- no período do contexto de filtro.
+-- Dependências: calendario, filiais, cidades e feriados.
+
+Dias Úteis =
+VAR DatasPeriodo =
+    VALUES(calendario[data])
+
+RETURN
+    SUMX(
+        VALUES(filiais[codigo_filial]),
+
+        VAR CidadeFilial =
+            CALCULATE(
+                SELECTEDVALUE(filiais[codigo_cidade])
+            )
+
+        VAR UFFilial =
+            LOOKUPVALUE(
+                cidades[uf],
+                cidades[codigo_cidade],
+                CidadeFilial
+            )
+
+        VAR SabadoUtil =
+            CALCULATE(
+                SELECTEDVALUE(filiais[sabado_dia_util])
+            ) = TRUE()
+
+        VAR FeriadosFilial =
+            SELECTCOLUMNS(
+                FILTER(
+                    ALL(feriados),
+                    feriados[abrangencia] = "Nacional"
+                    ||
+                    (
+                        feriados[abrangencia] = "Estadual"
+                        && feriados[uf] = UFFilial
+                    )
+                    ||
+                    (
+                        feriados[abrangencia] = "Municipal"
+                        && feriados[codigo_cidade] = CidadeFilial
+                    )
+                ),
+                "DataFeriado", feriados[data]
+            )
+
+        RETURN
+            COUNTROWS(
+                FILTER(
+                    DatasPeriodo,
+
+                    VAR DataAtual = calendario[data]
+                    VAR DiaSemana = WEEKDAY(DataAtual, 2)
+
+                    RETURN
+                        DiaSemana <> 7
+                        && (DiaSemana <> 6 || SabadoUtil)
+                        && NOT (DataAtual IN FeriadosFilial)
+                )
+            ) + 0
+    )
+
+
+-- DIAS ÚTEIS DO MÊS
+-- Finalidade: Calcular os dias úteis do mês completo.
+-- Utiliza o mês selecionado no calendário quando único.
+-- Caso contrário, utiliza o mês da data de corte.
+-- Dependências: [Dias Úteis] e [Data de Corte].
+
+Dias Úteis do Mês =
+VAR DataReferencia =
+    IF(
+        HASONEVALUE(calendario[ano_mes]),
+        MAX(calendario[data]),
+        [Data de Corte]
+    )
+
+VAR InicioMes =
+    EOMONTH(DataReferencia, -1) + 1
+
+VAR FimMes =
+    EOMONTH(DataReferencia, 0)
+
+RETURN
+    CALCULATE(
+        [Dias Úteis],
+        FILTER(
+            ALL(calendario),
+            calendario[data] >= InicioMes
+            && calendario[data] <= FimMes
+        )
+    )
+
+
+-- DIAS ÚTEIS DECORRIDOS
+-- Finalidade: Contar os dias úteis do início do mês
+-- até a data de corte, inclusive.
+-- Corte anterior ao mês: retorna zero.
+-- Corte posterior ao mês: retorna o total do mês.
+-- Dependências: [Dias Úteis] e [Data de Corte].
+
+Dias Úteis Decorridos =
+VAR Corte =
+    [Data de Corte]
+
+VAR DataReferencia =
+    IF(
+        HASONEVALUE(calendario[ano_mes]),
+        MAX(calendario[data]),
+        Corte
+    )
+
+VAR InicioMes =
+    EOMONTH(DataReferencia, -1) + 1
+
+VAR FimMes =
+    EOMONTH(DataReferencia, 0)
+
+VAR Limite =
+    MIN(Corte, FimMes)
+
+RETURN
+    IF(
+        Limite < InicioMes,
+        0,
+        CALCULATE(
+            [Dias Úteis],
+            FILTER(
+                ALL(calendario),
+                calendario[data] >= InicioMes
+                && calendario[data] <= Limite
+            )
+        )
+    )
+
+
+-- DIAS ÚTEIS RESTANTES
+-- Finalidade: Calcular os dias úteis que faltam
+-- para o encerramento do mês.
+-- Dependências: [Dias Úteis do Mês]
+-- e [Dias Úteis Decorridos].
+
+Dias Úteis Restantes =
+[Dias Úteis do Mês] - [Dias Úteis Decorridos]
+
+
+-- FORMATAÇÃO
+-- Todas as quatro medidas: número inteiro.
+
+
+-- TESTES REALIZADOS
+-- Período: setembro/2026.
+-- Data de corte: 20/09/2026.
+--
+-- Filial 1 - Brasília/DF:
+-- Código da cidade: 58.
+-- Sábado útil: TRUE().
+-- Dias úteis do mês: 25.
+-- Dias úteis decorridos: 16.
+-- Dias úteis restantes: 9.
+--
+-- Filial 4 - Salvador/BA:
+-- Código da cidade: 38.
+-- Sábado útil: TRUE().
+-- Feriado municipal: 16/09/2026.
+-- Dias úteis do mês: 24.
+-- Dias úteis decorridos: 15.
+-- Dias úteis restantes: 9.
+--
+-- Consolidação das filiais 1 e 4:
+-- Dias úteis do mês: 49.
+-- Dias úteis decorridos: 31.
+-- Dias úteis restantes: 18.
+--
+-- Corte em 25/09/2026:
+-- Filial 4 apresentou 20 dias úteis decorridos.
+--
+-- Alterações da data de corte validadas.
+-- Alterações do mês de referência validadas.
+-- Interações com filtros de filial validadas.
+-- Consolidação de múltiplas filiais validada.
+-- Indicadores anteriores preservados.
+
+
+-- PREMISSAS DE IMPLEMENTAÇÃO
+-- O cálculo considera o calendário de cada filial.
+-- Não aplica restrições adicionais por data de
+-- inauguração, encerramento ou situação da unidade.
+
+
+-- PERGUNTA 2 DE APROVAÇÃO
+-- Dias úteis em setembro/2026:
+-- Filial 1: 25.
+-- Filial 4: 24.
+-- Resultado sujeito à revisão final da F03-20.
+
+-- Testes realizados em 14 e 15/12/2026.
+-- Status: Testada, aguardando revisão.
