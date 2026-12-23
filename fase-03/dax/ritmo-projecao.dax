@@ -1,0 +1,219 @@
+Markdown
+##ritmo-projecao
+
+### Medidas criadas em `_Medidas`
+
+#### 1. Valor Líquido Acumulado
+```dax
+Valor Líquido Acumulado =
+VAR Corte = [Data de Corte]
+VAR DataMaxContexto = MAX(calendario[data])
+VAR DataReferencia =
+    IF(
+        HASONEVALUE(calendario[ano_mes]),
+        DataMaxContexto,
+        Corte
+    )
+VAR InicioMes = EOMONTH(DataReferencia, -1) + 1
+VAR FimMes = EOMONTH(DataReferencia, 0)
+VAR Limite = MIN(Corte, MIN(DataMaxContexto, FimMes))
+
+RETURN
+    IF(
+        Limite < InicioMes,
+        BLANK(),
+        CALCULATE(
+            [Valor Líquido],
+            FILTER(
+                ALL(calendario),
+                calendario[data] >= InicioMes
+                && calendario[data] <= Limite
+            )
+        )
+    )
+2. Meta Acumulada
+Snippet de código
+Meta Acumulada =
+VAR Corte = [Data de Corte]
+VAR DataMaxContexto = MAX(calendario[data])
+VAR DataReferencia =
+    IF(
+        HASONEVALUE(calendario[ano_mes]),
+        DataMaxContexto,
+        Corte
+    )
+VAR InicioMes = EOMONTH(DataReferencia, -1) + 1
+VAR FimMes = EOMONTH(DataReferencia, 0)
+VAR Limite = MIN(Corte, MIN(DataMaxContexto, FimMes))
+
+RETURN
+    IF(
+        Limite < InicioMes,
+        BLANK(),
+        SUMX(
+            VALUES(filiais[codigo_filial]),
+            VAR MetaMesFilial =
+                CALCULATE(
+                    [Meta Valor Filial],
+                    FILTER(
+                        ALL(calendario),
+                        calendario[data] >= InicioMes
+                        && calendario[data] <= FimMes
+                    )
+                )
+            VAR DiasUteisMes =
+                CALCULATE(
+                    [Dias Úteis do Mês],
+                    FILTER(
+                        ALL(calendario),
+                        calendario[data] >= InicioMes
+                        && calendario[data] <= FimMes
+                    )
+                )
+            VAR DiasUteisAcumulados =
+                CALCULATE(
+                    [Dias Úteis],
+                    FILTER(
+                        ALL(calendario),
+                        calendario[data] >= InicioMes
+                        && calendario[data] <= Limite
+                    )
+                )
+            RETURN
+                DIVIDE(MetaMesFilial, DiasUteisMes, 0) * DiasUteisAcumulados
+        )
+    )
+3. Meta Mensal Integral
+Snippet de código
+Meta Mensal Integral =
+VAR Corte = [Data de Corte]
+VAR DataReferencia =
+    IF(
+        HASONEVALUE(calendario[ano_mes]),
+        MAX(calendario[data]),
+        Corte
+    )
+VAR InicioMes = EOMONTH(DataReferencia, -1) + 1
+VAR FimMes = EOMONTH(DataReferencia, 0)
+
+RETURN
+    CALCULATE(
+        [Meta Valor Filial],
+        FILTER(
+            ALL(calendario),
+            calendario[data] >= InicioMes
+            && calendario[data] <= FimMes
+        )
+    )
+4. % Atingimento até o Corte
+Snippet de código
+% Atingimento até o Corte =
+DIVIDE(
+    [Valor Líquido Acumulado],
+    [Meta Acumulada]
+)
+Ajustes de compatibilidade em medidas legadas (KEEPFILTERS)
+Devido à coluna filiais[unidade_ativa] estar definida como Texto ("Sim" / "Não"), foi substituído KEEPFILTERS(filiais[unidade_ativa] = TRUE()) por KEEPFILTERS(filiais[unidade_ativa] = "Sim") nas 10 medidas abaixo:
+
+Snippet de código
+Qtd Filiais - Somente Quantidade = 
+CALCULATE(
+    COUNTROWS(
+        FILTER(
+            VALUES(filiais[codigo_filial]),
+            [Status Atingimento] = "Somente Quantidade"
+        )
+    ),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim")
+) + 0
+
+Qtd Filiais - Somente Valor = 
+CALCULATE(
+    COUNTROWS(
+        FILTER(
+            VALUES(filiais[codigo_filial]),
+            [Status Atingimento] = "Somente Valor"
+        )
+    ),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim")
+) + 0
+
+Qtd Filiais Qtd - 100% ou mais = 
+CALCULATE(
+    DISTINCTCOUNT(filiais[codigo_filial]),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim"),
+    FILTER(
+        VALUES(filiais[codigo_filial]),
+        [Faixa Atingimento Qtd] = "100% ou mais"
+    )
+)
+
+Qtd Filiais Qtd - 90 a 99 = 
+CALCULATE(
+    DISTINCTCOUNT(filiais[codigo_filial]),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim"),
+    FILTER(
+        VALUES(filiais[codigo_filial]),
+        [Faixa Atingimento Qtd] = "90% a 99%"
+    )
+)
+
+Qtd Filiais Qtd - Abaixo 90 = 
+CALCULATE(
+    DISTINCTCOUNT(filiais[codigo_filial]),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim"),
+    FILTER(
+        VALUES(filiais[codigo_filial]),
+        [Faixa Atingimento Qtd] = "Abaixo de 90%"
+    )
+)
+
+Qtd Filiais Qtd - Sem Meta = 
+CALCULATE(
+    DISTINCTCOUNT(filiais[codigo_filial]),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim"),
+    FILTER(
+        VALUES(filiais[codigo_filial]),
+        [Faixa Atingimento Qtd] = "Sem Meta"
+    )
+)
+
+Qtd Filiais Valor - 100% ou mais = 
+CALCULATE(
+    DISTINCTCOUNT(filiais[codigo_filial]),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim"),
+    FILTER(
+        VALUES(filiais[codigo_filial]),
+        [Faixa Atingimento Valor] = "100% ou mais"
+    )
+)
+
+Qtd Filiais Valor - 90 a 99 = 
+CALCULATE(
+    DISTINCTCOUNT(filiais[codigo_filial]),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim"),
+    FILTER(
+        VALUES(filiais[codigo_filial]),
+        [Faixa Atingimento Valor] = "90% a 99%"
+    )
+)
+
+Qtd Filiais Valor - Abaixo 90 = 
+CALCULATE(
+    DISTINCTCOUNT(filiais[codigo_filial]),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim"),
+    FILTER(
+        VALUES(filiais[codigo_filial]),
+        [Faixa Atingimento Valor] = "Abaixo de 90%"
+    )
+)
+
+Qtd Filiais Valor - Sem Meta = 
+CALCULATE(
+    DISTINCTCOUNT(filiais[codigo_filial]),
+    KEEPFILTERS(filiais[unidade_ativa] = "Sim"),
+    FILTER(
+        VALUES(filiais[codigo_filial]),
+        [Faixa Atingimento Valor] = "Sem Meta"
+    )
+)
